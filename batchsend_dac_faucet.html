@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<link rel="icon" type="image/x-icon" href="./turbosend_logo.svg">
+<title>BatchSend · DAC Testnet</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="blob-a"></div>
+<div class="blob-b"></div>
+<div class="blob-c"></div>
+<div class="shell">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="22" height="22" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Hexagon base -->
+          <path d="M18 2 L32 10 L32 26 L18 34 L4 26 L4 10 Z" fill="none" stroke="#4af0c8" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Inner lightning bolt -->
+          <path d="M21 6 L13 18 L18.5 18 L15 30 L23 17 L17.5 17 Z" fill="#4af0c8"/>
+          <!-- Top right accent dot -->
+          <circle cx="29" cy="9" r="2" fill="#8b7fff" opacity="0.8"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">Batch<em>Send</em></div>
+        <span class="logo-sub">DAC TESTNET · v2.0</span>
+      </div>
+    </div>
+    <a class="chain-pill" href="https://inception.dachain.io/" target="_blank">
+      <span class="dot"></span>
+      <span id="netLabel">DAC Testnet</span>
+    </a>
+  </div>
+
+  <!-- STEPPER -->
+  <div class="stepper">
+    <div class="st-item">
+      <div class="st-wrap">
+        <div class="st-circle on" id="sc1">1<span class="st-label on" id="sl1">Connect</span></div>
+      </div>
+    </div>
+    <div class="st-line" id="sln1"></div>
+    <div class="st-item">
+      <div class="st-wrap">
+        <div class="st-circle" id="sc2">2<span class="st-label" id="sl2">Configure</span></div>
+      </div>
+    </div>
+    <div class="st-line" id="sln2"></div>
+    <div class="st-item">
+      <div class="st-wrap">
+        <div class="st-circle" id="sc3">3<span class="st-label" id="sl3">Processing</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 1 ══ -->
+  <div class="step active" id="step1">
+    <div class="card">
+      <div class="s1head">
+        <div class="icon-wrap">🔗</div>
+        <h1>Connect your wallet 🔗💼</h1>
+        <p>Installed wallet extensions have been auto-detected 🔍<br>Select the one you want to connect 👉🔗</p>
+      </div>
+      <div class="eip-badge" id="eipBadge">⚡ EIP-6963 · detecting...</div>
+      <div class="browser-row" id="browserRow">
+        <span style="font-size:14px">🌐</span>
+        <span id="browserName">Detecting browser… 🌐🔍</span>
+      </div>
+      <div class="wlist" id="wlist">
+        <div style="display:flex;align-items:center;gap:10px;padding:.875rem 0;color:var(--mu);font-size:13px">
+          <div class="spin"></div> Scanning wallets… 💼🔍
+        </div>
+      </div>
+      <div class="alert ae" id="connErr"></div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 2 ══ -->
+  <div class="step" id="step2">
+    <div class="net-warn" id="netWarn" style="display:none">
+      <span class="net-warn-text">⚠️ Switch to DAC Testnet 🔄 (Chain ID: 21894)</span>
+      <button class="btn-switch" onclick="switchToDACC()">Switch Network</button>
+    </div>
+    <div class="wbar show" id="wbar">
+      <div>
+        <div class="wbaddr" id="waddr">0x0000...0000</div>
+        <div class="wbnet" id="wnet">Network</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:5px">
+          <div class="conn-dot"></div>
+          <span style="font-size:11px;color:var(--mu)" id="connWalletName">Connected</span>
+        </div>
+        <button class="btn-disconnect" onclick="disconnectWallet()">✕ Disconnect</button>
+      </div>
+    </div>
+    <div class="dacc-info">
+      <div class="di-row"><span class="di-lbl">Network</span><span class="di-val">DAC Testnet</span></div>
+      <div class="di-row"><span class="di-lbl">Chain ID</span><span class="di-val">21894</span></div>
+      <div class="di-row"><span class="di-lbl">Currency</span><span class="di-val">DACC</span></div>
+      <div class="di-row"><span class="di-lbl">RPC</span><span class="di-val" style="font-size:10.5px;font-family:'JetBrains Mono',monospace;word-break:break-all">rpctest.dachain.tech</span></div>
+    </div>
+    <div class="card">
+      <div class="slbl"><span class="slbl-num">01</span> Token</div>
+      <div id="tokWrap">
+        <div style="display:flex;align-items:center;gap:10px;color:var(--mu);font-size:13px;padding:.5rem 0">
+          <div class="spin"></div> Checking balance… 💰🔍
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="slbl"><span class="slbl-num">02</span> Transfer Details</div>
+      <div class="frow">
+        <label class="flbl">Receiver Address</label>
+        <input class="finp" id="toAddr" placeholder="0x..." oninput="updSum()"/>
+      </div>
+      <div class="fgrid">
+        <div class="frow">
+          <label class="flbl">Amount per Transaction</label>
+          <input class="finp" id="amt" type="number" step="0.0001" value="0.001" oninput="updSum()"/>
+        </div>
+        <div class="frow">
+          <label class="flbl">Noumber of Transactions</label>
+          <input class="finp" id="Transactioncnt" type="number" min="1" max="50" value="10" oninput="updSum()"/>
+        </div>
+      </div>
+    </div>
+    <div class="sum" id="sumBox" style="display:none">
+      <div class="srow"><span class="slb">Token</span><span class="sv">DACC</span></div>
+      <div class="srow"><span class="slb">Receiver</span><span class="sv" id="sRcv">—</span></div>
+      <div class="srow"><span class="slb">Per Transaction</span><span class="sv" id="sAmt">—</span></div>
+      <div class="srow"><span class="slb">Count</span><span class="sv" id="sCnt">—</span></div>
+      <div class="srow sdiv"><span class="slb" style="font-weight:600;color:var(--Transaction)">Total</span><span class="sv white" id="sTotal">—</span></div>
+    </div>
+    <div class="alert ae" id="s2err"></div>
+    <button class="btn-go" id="goBtn" onclick="goStep3()">Review &amp; Process →</button>
+  </div>
+
+  <!-- ══ STEP 3 ══ -->
+  <div class="step" id="step3">
+    <div class="card">
+      <div class="slbl"><span class="slbl-num">03</span> Processing</div>
+      <div class="sum" style="margin-bottom:1rem">
+        <div class="srow"><span class="slb">Token</span><span class="sv">DACC</span></div>
+        <div class="srow"><span class="slb">Sending to</span><span class="sv" id="pTo" style="font-size:10px;word-break:break-all"></span></div>
+        <div class="srow"><span class="slb">Total</span><span class="sv" id="pTotal"></span></div>
+      </div>
+      <!-- WALLET TYPE INFO -->
+      <div class="alert ai" id="walletModeInfo" style="display:none;margin-top:0;margin-bottom:.75rem"></div>
+      <div class="prog">
+        <div class="prghdr">
+          <span class="prglbl" id="pLbl">Preparing...</span>
+          <span class="prgcnt" id="pCnt">0/0</span>
+        </div>
+        <div class="prgtr"><div class="prgf" id="pFill"></div></div>
+      </div>
+      <div class="Transactionlog" id="Transactionlog"></div>
+      <div class="alert" id="finalA" style="margin-top:.875rem"></div>
+      <!-- CANCEL BUTTON (shown during sending) -->
+      <button class="btn-cancel-all" id="cancelBtn" onclick="cancelAllTransaction()" style="display:none">
+        🚫 Cancel All Transactions
+      </button>
+      <!-- BACK BUTTON (shown after done) -->
+      <button class="btn-back" id="backBtn" onclick="goBack()" style="display:none">← New Transfer</button>
+    </div>
+  </div>
+
+  <!-- ══ SPONSOR & DEVELOPER SECTION ══ -->
+  <div class="sponsor-section">
+    <div class="sp-header">
+      <div class="sp-header-lbl">Powered By</div>
+    </div>
+
+    <!-- SPONSOR CARD -->
+    <div class="sp-card">
+      <div class="sp-badge">⭐ Official Sponsor</div>
+      <div class="sp-logo-area">
+        <div class="sp-logo-placeholder" id="spLogoWrap">
+          <img src="./4e15b779-5997-404c-acf8-9697f479909c.jpg" 
+               alt="All Earning 36" 
+               style="width:100%;height:100%;border-radius:12px;object-fit:cover">
+        </div>
+        <div>
+          <div class="sp-name">All Earning 36</div>
+          <div class="sp-tagline">Earn Money From Online Totally Free</div>
+        </div>
+      </div>
+      <div class="sp-links">
+        <a class="sp-link" href="https://t.me/allearning36" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Official Group
+        </a>
+        <a class="sp-link" href="https://www.youtube.com/c/AllEarning36" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          YouTube
+        </a>
+        <a class="sp-link" href="https://x.com/allearning36" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.766l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Twitter
+        </a>
+        <a class="sp-link" href="https://t.me/Rokibul36" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Official Account
+        </a>
+      </div>
+    </div>
+
+    <!-- DEVELOPER CARD -->
+    <div class="dev-card" style="margin-top:.875rem">
+      <div class="dev-badge">👨‍💻 Developer</div>
+      <div class="dev-info">
+        <div class="dev-avatar">🧑‍💻</div>
+        <div>
+          <div class="dev-name">Blank Boy</div>
+          <div class="dev-handle">Building tools for the Web3 community 🛠️</div>
+        </div>
+      </div>
+      <div class="dev-links">
+        <a class="dev-link" href="https://t.me/Blank_Boy_Trd" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Official Account
+        </a>
+        <a class="dev-link" href="https://x.com/BlankBoyAHT" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.766l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Twitter
+        </a>
+          <a class="dev-link" href="https://github.com/blankboy14" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.75 5.6.75 12.1c0 5.2 3.44 9.6 8.2 11.2.6.1.8-.3.8-.6v-2.2c-3.34.7-4.04-1.6-4.04-1.6-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.67-.3-5.47-1.4-5.47-6.2 0-1.4.5-2.5 1.2-3.4-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.3a11 11 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.6 1.6.2 2.9.1 3.2.8.9 1.2 2 1.2 3.4 0 4.8-2.8 5.9-5.5 6.2.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.6 11.6 0 0 0 23.25 12C23.25 5.6 18.27.5 12 .5z"/></svg>
+          Source Code
+        </a>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Built on <a href="https://dachain.io" target="_blank">DAC Testnet</a> · Chain ID 21894<br>
+      Sponsored by <a href="https://t.me/allearning36" target="_blank">All Earning 36</a> · 
+      Developed by <a href="https://t.me/Blank_Boy_Trd" target="_blank">Blank Boy</a>
+      <br><br><a>© Blank Boy Lab 2025 - 2026. All Rights Reserved.</a>
+    </p>
+
+    </div>
+  </div>
+
+</div><!-- /shell -->
+
+<script src="./script.js"></script>
+</body>
+</html>
